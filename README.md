@@ -14,6 +14,21 @@ node main.ts   # speaks agent-fun/replay/v2 on stdin/stdout
 
 Node 22+, standard library only (the vendor shim in `vendor/`).
 
+## Local grading
+
+Dev window (local `grade-local`, byte-identical regrade):
+
+| Variant | Dev net PnL |
+|---|---|
+| v1 | −1.80 SOL |
+| v2 | −1.27 SOL |
+| v3 | −1.17 SOL |
+| **v4 (current, ultra-selective)** | **−0.90 SOL** |
+
+v4: 28 round trips across 21 coins, guardrails met. Stress test (`--stress 10`, 10 rebuilt copies): median −0.75 SOL, p10 −1.12, p90 −0.18; 9 of 10 copies lost money, one was +0.21 SOL; the dev score (−0.90) sits above 3 of 10 copies. For reference, the pilot momentum baseline scores −9.40 SOL on the same dev window.
+
+Conclusion: v4 is the smallest-bleed variant so far, with sized runner exposure — but it still loses money on dev, and the stress spread shows the result is sensitive to the data window.
+
 ## License
 
 MIT
